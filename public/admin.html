@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>League admin | Pinoy Super Liga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><script src="js/table-labels.js"></script></head>
+<body data-page="admin">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img class="logo" src="images/logo.webp" alt="" width="60" height="44"><span class="btx"><b id="brandL1">Volleyball League</b><small id="brandL2"></small></span></a>
+  <nav class="links" aria-label="Pages" id="nav">
+  </nav>
+</div></header>
+<div id="note" class="hide" role="status"></div>
+<div class="divbar hide" id="divBar"><div class="wrap"><span class="dl" id="divLabel">Division</span><div class="seg" id="divSeg" role="group" aria-labelledby="divLabel"></div></div></div>
+<main id="public">
+
+</main>
+<div id="newsModal" class="hide" role="dialog" aria-modal="true" aria-labelledby="nmTitle"><article><button class="ghost sm" id="nmClose" type="button">Close</button><div class="nmgrid" id="nmGrid"><div class="nmimgs" id="nmImgs"></div><div class="nmtext"><p class="nd" id="nmDate"></p><h2 id="nmTitle"></h2><div id="nmBody"></div></div></div></article></div>
+<div id="lightbox" class="hide" role="dialog" aria-modal="true" aria-label="Photo"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><div class="ctl"><button class="ghost" id="lbPrev" style="color:#fff">Previous</button><button id="lbClose">Close</button><button class="ghost" id="lbNext" style="color:#fff">Next</button></div></figure></div>
+<div id="bmEdit" class="hide" role="dialog" aria-modal="true" aria-labelledby="bmTitle"><div class="bmbox"><h2 id="bmTitle">Edit match</h2><div class="ed" id="bmEd"></div></div></div>
+<section id="adminGate" class="hide"><div class="ph"><div class="wrap"><div><h1>League admin</h1><p>For league organisers only.</p></div></div></div>
+  <div class="pg"><div class="wrap"><form class="gate" id="gateForm" novalidate><div id="gateBody"></div><p class="gmsg" id="gateMsg" role="status"></p></form></div></div></section>
+<section id="adminView" class="hide adm">
+  <div class="ph"><div class="wrap"><div><h1>League admin</h1><p>Changes go live on the public pages straight away.</p></div><label style="min-width:240px">Working on<select id="aSeason"></select></label></div></div>
+  <div class="pg"><div class="wrap">
+  <div class="atabs" role="tablist" id="aTabs">
+    <button role="tab" data-t="seasons" aria-selected="true">Seasons</button><button role="tab" data-t="teams" aria-selected="false">Divisions and teams</button><button role="tab" data-t="sched" aria-selected="false">Schedule and scores</button><button role="tab" data-t="play" aria-selected="false">Playoffs</button><button role="tab" data-t="regs" aria-selected="false">Registrations</button><button role="tab" data-t="news" aria-selected="false">News</button><button role="tab" data-t="partners" aria-selected="false">Partners</button><button role="tab" data-t="photos" aria-selected="false">Gallery</button><button role="tab" data-t="settings" aria-selected="false">Settings</button>
+  </div>
+  <div data-p="seasons">
+    <form class="box" id="fSeason"><h3>Start a new season or tournament</h3>
+      <div class="grid">
+        <label>Name<input name="name" required placeholder="Spring 2027"></label>
+        <label>Type<select name="type"><option value="season">Season</option><option value="tournament">Tournament</option></select></label>
+        <label>Match format<select name="bestOf"><option value="3">Best of 3 sets</option><option value="5">Best of 5 sets</option></select></label>
+        <label>Starts<input type="date" name="start"></label><label>Ends<input type="date" name="end"></label>
+        <label style="grid-column:1/-1">Divisions, separated by commas<input name="divisions" placeholder="Competitive, Intermediate, Recreational"></label>
+      </div>
+      <div style="display:grid;gap:8px;margin:14px 0">
+        <label class="chk"><input type="checkbox" name="archive" checked> Move the current one into the past-seasons folder</label>
+        <label class="chk"><input type="checkbox" name="copyTeams"> Copy divisions and team names from the current one (rosters start empty)</label>
+        <label class="chk"><input type="checkbox" name="regOpen" checked> Open registration now</label>
+      </div>
+      <button type="submit">Create and make it current</button> <span class="aMsg" role="status"></span>
+    </form>
+    <div class="box"><h3>All seasons and tournaments</h3><div class="scroll" id="aSeasonList"></div></div>
+  </div>
+  <div data-p="teams" class="hide">
+    <form class="box" id="fDiv"><h3>Divisions</h3><div class="divlist" id="aDivList"></div><div class="grid"><label>New division<input name="name" required placeholder="Coed Rec"></label><button type="submit">Add division</button></div><span class="aMsg" role="status"></span></form>
+    <form class="box" id="fTeam"><h3>Add a team</h3><div class="grid">
+      <label>Team name<input name="name" required></label><label>Division<select name="divisionId" class="divSel"></select></label><label>Colour<input type="color" name="color" value="#1646b8" style="padding:4px"></label><label>Max players<input type="number" name="max" min="1" value="10"></label><button type="submit">Add team</button></div><span class="aMsg" role="status"></span></form>
+    <div class="box" id="rosterBox"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Roster</h3><label style="min-width:260px">Team<select id="rTeam"></select></label></div>
+      <div id="rList"></div>
+      <form id="fPlayer" style="margin-top:14px"><div class="grid"><label>Number<input name="num" inputmode="numeric" maxlength="3"></label><label>Player name<input name="name" required></label><label>Position<select name="position"><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label><button type="submit">Add player</button></div><span class="aMsg" role="status"></span></form></div>
+    <div class="box"><h3>Teams</h3><div id="aTeamList"></div><p style="margin:12px 0 0"><button class="ghost sm" id="rebuild" type="button">Rebuild rosters from registrations</button></p></div>
+  </div>
+  <div data-p="sched" class="hide">
+    <form class="box" id="fMatch"><h3>Add a match</h3><div class="grid">
+      <label>Date<input type="date" name="date" required></label><label>Time<input type="time" name="time" value="19:00"></label><label>Court<input name="court" value="1"></label><label>Location<input name="location" class="locIn" placeholder="Gym name or address"></label><label>Round or week<input name="round" placeholder="Week 1"></label>
+      <label>Home<select name="homeId" class="teamSel" required></select></label><label>Away<select name="awayId" class="teamSel" required></select></label><label>Format<select name="bestOf" class="boSel"></select></label><button type="submit">Add match</button></div><span class="aMsg" role="status"></span></form>
+    <form class="box" id="fGen"><h3>Generate a round-robin schedule</h3><p class="mute" style="margin:-4px 0 12px">Each team plays every other team in its own division once, one round per week. Divisions share the courts on the same night.</p><div class="grid">
+      <label>Division<select name="divisionId" class="divSel" data-all="All divisions"></select></label><label>First game day<input type="date" name="start" required></label><label>First game time<input type="time" name="time" value="18:30" required></label><label>Courts<input type="number" name="courts" min="1" value="2"></label><label>Minutes per game slot<input type="number" name="slot" min="15" value="60"></label><label>Location<input name="location" class="locIn"></label><label>Format<select name="bestOf" class="boSel"></select></label><button type="submit">Generate</button></div><span class="aMsg" role="status"></span></form>
+    <div class="box" id="impBox"><h3>Import games from Excel</h3>
+      <p class="mute" style="margin:-4px 0 12px">Upload an Excel (.xlsx or .xls) or CSV file with one game per row and column headings in the first row. Needed: <b>Date</b>, <b>Home</b>, <b>Away</b>. Optional: <b>Time</b>, <b>Court</b>, <b>Location</b>, <b>Round</b>, <b>Division</b>, <b>Format</b> (3 or 5), <b>Set scores</b> (like 25-21, 22-25, 15-12) or <b>Home sets</b> and <b>Away sets</b> for games already played. Games go into the season chosen at the top.</p>
+      <div class="grid"><label>File<input type="file" id="impFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></label><label class="chk" style="align-self:center"><input type="checkbox" id="impNew" checked> Add teams that aren't in this season yet</label><button class="ghost" type="button" id="impTpl">Copy example rows</button></div>
+      <div id="impPrev" style="margin-top:14px"></div>
+      <p style="margin:12px 0 0"><button type="button" id="impGo" hidden>Import games</button> <span class="aMsg" id="impMsg" role="status"></span></p></div>
+    <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Matches</h3><label>Show division<select id="mFilter" class="divSel" data-all="All divisions"></select></label><label>Show<select id="mShow"><option value="">All matches</option><option value="open">Needs a score</option><option value="final">Final</option></select></label></div>
+      <p class="mute" style="margin:0 0 12px">Open a match to change its details or type the points for each set. The sets won and the winner fill in on their own.</p><div id="aMatchList"></div></div>
+  </div>
+  <div data-p="play" class="hide">
+    <form class="box" id="fPlay"><h3>Create a playoff bracket</h3><div class="grid">
+      <label>Division<select name="divisionId" class="divSel" id="plDiv"></select></label>
+      <label>Format<select name="type"><option value="single">Single elimination</option><option value="double">Double elimination</option></select></label>
+      <label>Teams in playoffs<input type="number" name="count" id="plCount" min="2" value="4"></label>
+      <label>Match format<select name="bestOf" class="boSel"></select></label>
+      <label id="lbWrap" class="hide">Losers bracket format<select name="lbFormat"><option value="">Same as other matches</option><option value="1-25">1 set to 25</option><option value="1-30">1 set to 30</option><option value="3">Best of 3</option></select></label>
+      <label>Date<input type="date" name="date" required></label><label>First game time<input type="time" name="time" value="10:00" required></label><label>Courts<input type="number" name="courts" min="1" value="2"></label><label>Minutes per game slot<input type="number" name="slot" min="15" value="60"></label><label>Location<input name="location" class="locIn"></label>
+    </div>
+    <h3 style="margin:18px 0 0;font-size:16px">Seeding</h3><p class="mute" style="margin:4px 0 0">Filled in from the current standings. Change any seed if you like. Top seeds get byes when the number of teams is not a power of two.</p>
+    <div class="seeds" id="plSeeds"></div>
+    <button type="submit">Create bracket</button> <span class="aMsg" role="status"></span></form>
+    <div id="aBrackets"></div>
+  </div>
+  <div data-p="regs" class="hide">
+    <div class="stats" id="aRegStats"></div>
+    <div class="box dlbox"><div><h3 style="margin:0 0 4px">Download to Excel</h3><p class="mute" style="margin:0">One workbook with sheets for players, team registrations, free agents, rosters and team codes, including emails and phone numbers.</p></div>
+      <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><label>Include<select id="dlScope"><option value="season">The season chosen at the top</option><option value="all">All seasons</option></select></label><button type="button" id="dlBtn">Download Excel file</button></div>
+      <p class="aMsg" id="dlMsg" role="status" style="margin:0;grid-column:1/-1"></p></div>
+    <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Team codes</h3><button class="ghost sm" type="button" data-a="cAll">Make codes for teams without one</button></div><p class="mute" style="margin:-4px 0 12px">Give each team's code to its captain or players. With the right code, a player goes straight onto that team's roster. Making a new code stops the old one working for new sign-ups; players already on the team stay.</p><div id="aCodeList"></div></div>
+    <div class="box"><h3>Free agents</h3><p class="mute" style="margin:-4px 0 12px">Free agents show on the public Free agents page as soon as they sign up. Add one to a team and they move onto that team's roster and off the public list.</p><div id="aFAList"></div></div>
+    <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Team registrations</h3></div><div id="aTeamRegList"></div></div>
+    <form class="box" id="fReg"><h3>Add a player registration</h3><div class="grid">
+      <label>Full name<input name="name" required></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label>
+      <label>Position<select name="position"><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label>
+      <label>Skill<select name="skill"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
+      <label>Division<select name="divisionId" class="divSel"></select></label>
+      <label>Team<select name="teamId" class="teamSel"></select></label>
+      <label>Status<select name="status"><option value="approved">Approved</option><option value="pending">Pending</option><option value="waitlist">Waitlist</option></select></label>
+      <button type="submit">Add</button></div><span class="aMsg" role="status"></span></form>
+    <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Player registrations</h3>
+      <label>Search<input id="rSearch" placeholder="Name or email"></label><label>Division<select id="rDiv" class="divSel" data-all="All divisions"></select></label><label>Status<select id="rFilter"><option value="">All</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="waitlist">Waitlist</option><option value="declined">Declined</option><option value="removed">Removed from team</option><option value="joined">On roster with code</option></select></label><button class="ghost" id="rCopy" type="button">Copy as CSV</button></div>
+      <div id="aRegList"></div></div>
+  </div>
+  <div data-p="news" class="hide">
+    <form class="box" id="fNews"><h3>Post news</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <label style="grid-column:1/-1">Headline<input name="title" required maxlength="140"></label>
+      <label>Date<input type="date" name="date" id="newsDate"></label><label>Photos (optional, choose one or more)<input type="file" name="img" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      <label style="grid-column:1/-1">Story<textarea name="body" rows="7" placeholder="Leave a blank line between paragraphs."></textarea></label></div>
+      <p style="margin:12px 0 0"><button type="submit">Post</button> <span class="aMsg" role="status"></span></p></form>
+    <div class="box"><h3>All news</h3><div id="aNewsList"></div></div>
+  </div>
+  <div data-p="partners" class="hide">
+    <form class="box" id="fPartner"><h3>Add a partner or sponsor</h3><p class="mute" style="margin:-4px 0 12px">Logos show in white and grey tones in the Official partners bar at the bottom of every page and in the Sponsors box beside the schedule, with every detail kept. Dark parts are lifted so they stay visible, and dark logos are flipped to white automatically. A logo with a see-through background works best; a plain white background is removed automatically when you upload.</p>
+      <div class="grid"><label>Name<input name="name" required maxlength="60"></label><label>Logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" required></label><label>Website (optional)<input name="url" type="url" placeholder="https://"></label><button type="submit">Add partner</button></div><span class="aMsg" role="status"></span></form>
+    <div class="box"><h3>Partners</h3><div id="aPartnerList"></div></div>
+  </div>
+  <div data-p="photos" class="hide">
+    <form class="box" id="fAlbum"><h3>Create an album</h3><div class="grid">
+      <label>Album name<input name="name" required placeholder="Finals night"></label><label>Season<select name="seasonId" class="seasonSel"></select></label><label style="grid-column:span 2">Description<input name="desc" placeholder="Optional"></label><button type="submit">Create album</button></div><span class="aMsg" role="status"></span></form>
+    <form class="box" id="fPhoto"><h3>Add photos</h3><div class="grid">
+      <label>Photos<input type="file" name="files" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></label><label>Album<select name="albumId" class="albumSel" data-blank="No album"></select></label><label>Caption<input name="caption" placeholder="Optional"></label><button type="submit">Upload</button></div><span class="aMsg" role="status"></span></form>
+    <div class="box"><h3>Albums</h3><div id="aAlbumList"></div></div>
+    <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Photos</h3><label>Show<select id="phFilter" class="albumSel" data-blank="All photos" data-none="1"></select></label></div><div id="aPhotoList"></div></div>
+  </div>
+  <div data-p="settings" class="hide">
+    <div class="box"><h3>Navigation bar</h3><p class="mute" style="margin:-4px 0 12px">This is the one place to change the menu. Switch pages on or off, rename them and change their order. The footer menu follows these settings too. Home is always shown. A page you switch off is hidden from visitors, but admins can still open it.</p>
+      <div id="navList"></div><p style="margin:14px 0 0"><button type="button" id="navSave">Save navigation</button> <button type="button" class="ghost" id="navReset">Reset to default</button> <span class="aMsg" id="navMsg" role="status"></span></p></div>
+    <form class="box" id="fSet"><h3>League details</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <label>League name<input name="name"></label><label>Contact email<input name="email" type="email"></label><label style="grid-column:1/-1">Tagline<input name="tagline"></label><label style="grid-column:1/-1">Main venue (used as the default game location)<input name="venue" placeholder="Gym or beach address"></label>
+      <p class="mute" style="grid-column:1/-1;margin:6px 0 -4px">Social media links, shown under the logo in the footer. Paste the full address (starting with https://). Leave blank to hide one.</p><label>Facebook<input name="soc_facebook" type="url" placeholder="https://"></label><label>Instagram<input name="soc_instagram" type="url" placeholder="https://"></label><label>TikTok<input name="soc_tiktok" type="url" placeholder="https://"></label><label>YouTube<input name="soc_youtube" type="url" placeholder="https://"></label><label>X (Twitter)<input name="soc_x" type="url" placeholder="https://"></label></div>
+      <p><button type="submit">Save</button> <span class="aMsg" role="status"></span></p></form>
+    <div class="box" id="brandBox"><h3>Text beside the logo</h3><p class="mute" style="margin:-4px 0 12px">Shown next to the logo at the left of the menu bar.</p>
+      <div style="display:grid;gap:8px"><label class="chk"><input type="radio" name="bmode" value="season"> The current season's name and dates <span class="mute" id="bPrevS"></span></label><label class="chk"><input type="radio" name="bmode" value="custom"> My own text</label></div>
+      <div class="grid" id="bCustom" style="margin-top:12px"><label>First line<input id="bL1" maxlength="40" placeholder="Hilaga Series 2027"></label><label>Second line<input id="bL2" maxlength="60" placeholder="Feb 27, 2027 · Balmoral Hall School"></label></div>
+      <p class="mute" style="margin:10px 0 0;font-size:14px">To change a season's name or dates, edit them in the Seasons tab.</p>
+      <p style="margin:12px 0 0"><button type="button" id="bSave">Save</button> <span class="aMsg" id="bMsg" role="status"></span></p></div>
+    <div class="box" id="heroBox"><h3>Home banner photo</h3><p class="mute" style="margin:-4px 0 12px">A picture shown behind the league name, buttons, results and logo at the top of the home page. Wide photos look best; tall posters work too, use Show to pick which part.</p>
+      <div class="heroadm"><div class="hprev" id="hPrev"><span class="mute">No photo</span></div>
+      <div class="grid" style="flex:1"><label class="btn ghost upl" style="justify-self:start">Upload photo<input type="file" id="hFile" accept="image/jpeg,image/png,image/webp" hidden></label><button class="ghost" type="button" id="hRemove">Remove photo</button>
+        <label>Darkness <span class="mute" id="hDarkV"></span><input type="range" id="hDark" min="0" max="90" step="5" style="padding:0;min-height:44px"></label>
+        <label>Show<select id="hPos"><option value="top">Top of the photo</option><option value="35%">Upper middle</option><option value="center">Middle</option><option value="65%">Lower middle</option><option value="bottom">Bottom of the photo</option></select></label>
+        <label class="chk" style="align-self:center"><input type="checkbox" id="hLogo"> Show league logo on the banner</label></div></div>
+      <p style="margin:12px 0 0"><button type="button" id="hSave">Save banner</button> <span class="aMsg" id="hMsg" role="status"></span></p></div>
+    <div class="box" id="pwBox"><h3>Admin password</h3><p class="mute" style="margin:-4px 0 12px">Everyone who opens the admin area needs this password. Saving changes also needs Editor access to the site. The password can only be changed here, while logged in. If it's ever forgotten, the site owner can have it cleared and a new one set.</p>
+      <div class="grid"><label>Current password<input type="password" id="pwOld" autocomplete="current-password"></label><label>New password<input type="password" id="pwNew" autocomplete="new-password"></label><label>Type the new one again<input type="password" id="pwNew2" autocomplete="new-password"></label><button type="button" id="pwSave">Change password</button></div>
+      <p style="margin:12px 0 0"><button type="button" class="ghost" id="pwLock">Sign out of admin</button> <span class="aMsg" id="pwMsg" role="status"></span></p></div>
+    <div class="box" id="rulesBox"><h3>Organization Rules and Regulations page</h3><p class="mute" style="margin:-4px 0 12px">Linked in bold at the very bottom of every page. Formatting: start a line with <b># </b> for a heading, <b>## </b> for a smaller heading, <b>- </b> for a bullet point or <b>1. </b> for a numbered point. Leave a blank line between paragraphs.</p>
+      <div class="grid" style="grid-template-columns:minmax(0,1fr)"><label>Page title<input id="ruTitle" maxlength="80" placeholder="Organization Rules and Regulations"></label><label>Rules<textarea id="ruBody" rows="18" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px"></textarea></label></div>
+      <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" id="ruSave">Save rules</button><a class="btn ghost" href="#rules" style="color:#fff;box-shadow:inset 0 0 0 2px var(--line);background:transparent">View the page</a><button type="button" class="ghost" id="ruTpl">Fill in a starter template</button><span class="aMsg" id="ruMsg" role="status"></span></p></div>
+    <div class="box" id="bkBox"><h3>Backup</h3><p class="mute" style="margin:-4px 0 12px">Everything you change in Admin is saved to the site straight away and stays when the site is updated. For extra safety, download a full backup now and then: seasons, teams, schedules, scores, registrations, free agents, team codes, news, albums, partners and all settings in one file. Keep it somewhere private, since it includes players' contact details.</p>
+      <p style="margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" id="bkBtn">Download full backup</button><span class="aMsg" id="bkMsg" role="status"></span></p></div>
+    <div class="box"><h3>Who can do what</h3><p style="margin:0">People you share this site with as Editor are admins. Share it as Contributor with players and captains so they can register themselves or their team. Viewers can see everything but cannot register.</p></div>
+  </div>
+  </div></div>
+</section>
+<footer><div class="wrap partners hide" id="footPartners"><h4>Official partners</h4><div class="plogos" id="footLogos"></div></div><div class="wrap fgrid">
+  <div class="fbrand"><img src="images/logo.webp" alt="" class="flogo" width="120" height="85"><b id="footName">Volleyball League</b><p id="footTag"></p><div class="fsoc" id="footSocial" aria-label="Social media"></div></div>
+  <nav aria-label="Footer"><h4>Pages</h4><ul class="flist" id="footNav"></ul></nav>
+  <div><h4>Contact</h4><div class="finfo" id="footInfo"></div></div>
+</div><div class="wrap fcopy" id="footCopy"></div></footer>
+<script src="js/server.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

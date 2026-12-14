@@ -1,0 +1,13 @@
+{
+  "name": "pinoy-super-liga-website",
+  "version": "1.0.0",
+  "description": "Pinoy Super Liga volleyball league website with its own server, database and admin login",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

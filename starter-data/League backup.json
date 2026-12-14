@@ -1,0 +1,387 @@
+{
+ "site": "league backup",
+ "made": "2026-12-14T02:10:00Z",
+ "settings": {
+  "email": "psl.volleyball.wpg@gmail.com",
+  "hero": {
+   "dark": 70,
+   "imageId": "79b928912c923ac966df127aea37dffa",
+   "logo": true,
+   "pos": "35%"
+  },
+  "name": "Pinoy Super Liga",
+  "rules": {
+   "body": "# 1. Purpose\nThese rules keep every game fair, safe and fun for all players, teams and volunteers.\n\n# 2. Eligibility and registration\n- Every player must be registered before playing in any game.\n- A player may only be on one team's roster per division each season.\n- Registration closes on the date announced by the league.\n\n# 3. Fees and deposits\n- Registration fee: ____\n- Deposit to secure a spot: ____\n- Refund policy: ____\n\n# 4. Rosters\n- Minimum players per team: ____\n- Maximum players per team: ____\n- Roster changes must be approved by a league admin.\n\n# 5. Match format\n- Regular-season matches are best of 3 sets to 25 points, win by 2; a deciding set goes to 15.\n- Playoff format is announced before the playoffs begin.\n- Each team gets ____ timeouts per set.\n\n# 6. Game day\n- Teams must be ready to play at the scheduled start time.\n- A team that is not ready ____ minutes after the start time forfeits the match.\n- Captains report final scores to the league admin.\n\n# 7. Conduct\n- Respect referees, opponents, teammates and the venue.\n- Unsportsmanlike behaviour may lead to a warning, suspension or removal from the league.\n- No alcohol or illegal substances at any venue.\n\n# 8. Disputes\n- Only team captains may raise a dispute, first with the referee and then with the league admin.\n- The league's decision is final.\n\n# 9. Changes to these rules\nThe league may update these rules. The latest version is always on this page.",
+   "title": "",
+   "updated": "2026-12-13"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/PINOYSUPERLIGA",
+   "instagram": "https://www.instagram.com/PSL.PINOYSUPERLIGA",
+   "tiktok": "",
+   "x": "",
+   "youtube": "https://youtube.com/@PSLVolleyball-WPG"
+  },
+  "tagline": "WE ARE PSL",
+  "venue": "Riverside Community Gym"
+ },
+ "collections": {
+  "seasons": [
+   {
+    "id": "mxmgmc2hklsaw6",
+    "bestOf": 5,
+    "createdAt": "2026-12-13T23:13:19.002Z",
+    "divisions": [
+     {
+      "id": "dmxmgmhj00by9pu",
+      "name": "Men"
+     },
+     {
+      "id": "dmxmgmm0tf1pbdf",
+      "name": "Women"
+     }
+    ],
+    "end": "2027-06-12",
+    "name": "HILAGA SERIES",
+    "regOpen": true,
+    "start": "2027-02-27",
+    "status": "active",
+    "type": "season"
+   }
+  ],
+  "teams": [
+   {
+    "id": "mxmgmtv05c5ikb",
+    "codeHash": "h5wMkkmNzvznQvygYYeFJ/TBi6c9Oxe3b8t2WEAFqG8=",
+    "codeIter": 60000,
+    "codeSalt": "N3VSXWhjnxEYevU3wvCrEQ==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmhj00by9pu",
+    "max": 10,
+    "name": "TEAM A",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   },
+   {
+    "id": "mxmgmyfjhc597l",
+    "codeHash": "IadBwsqbXA3nndnjdtb7RFxlJcK9sG0uYLJDlNIdwwQ=",
+    "codeIter": 60000,
+    "codeSalt": "8gDvvIilDmX1FxRZWwnzqA==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmhj00by9pu",
+    "max": 10,
+    "name": "TEAM GA",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   },
+   {
+    "id": "mxmgn6jhwddzjx",
+    "codeHash": "yWYim2u7B7D0AwHMWiov6m5XrUoHceBH/DIkWXQBfA4=",
+    "codeIter": 60000,
+    "codeSalt": "aR3yT4mERFvKujvfxmpjdg==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "max": 10,
+    "name": "TEAM 2A",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   },
+   {
+    "id": "mxmgncjsrxzhy8",
+    "codeHash": "VGrjVSd5nG1kXknXk6qmtSwpPOaUJE8rYURnzi9MwqY=",
+    "codeIter": 60000,
+    "codeSalt": "XNSoFga9p0KULjAk3YFVLg==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmhj00by9pu",
+    "max": 10,
+    "name": "TEAM 2 1",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   },
+   {
+    "id": "mxmgok6p0rz0va",
+    "codeHash": "A6E7MJSP0SMJlqLwCpiDpcmMYyt5syWNNWuZ/74RBXQ=",
+    "codeIter": 60000,
+    "codeSalt": "8pIQHlTcUq7JWkUuJq1whw==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "max": 10,
+    "name": "GIRL 1",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   },
+   {
+    "id": "mxmgoo2ptq4bjb",
+    "codeHash": "U4k0bsYhTZA0n93oRjGZWoBHydV3IaXuEibhtIiLZJA=",
+    "codeIter": 60000,
+    "codeSalt": "OUx0Fr7NHuHxb8LoGWLDtw==",
+    "color": "#1646b8",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "max": 10,
+    "name": "GIRL 2",
+    "players": [],
+    "seasonId": "mxmgmc2hklsaw6"
+   }
+  ],
+  "matches": [
+   {
+    "id": "mxmgntcl2z4u03",
+    "homeId": "mxmgmtv05c5ikb",
+    "awayId": "mxmgmyfjhc597l",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-02-27",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 1",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "final",
+    "time": "18:30",
+    "awaySets": 0,
+    "homeSets": 3,
+    "setScores": "25-15, 25-10, 25-13",
+    "setTo": "",
+    "sets": [
+     {
+      "a": 15,
+      "h": 25
+     },
+     {
+      "a": 10,
+      "h": 25
+     },
+     {
+      "a": 13,
+      "h": 25
+     }
+    ]
+   },
+   {
+    "id": "mxmgnthfo0xp8p",
+    "homeId": "mxmgmyfjhc597l",
+    "awayId": "mxmgncjsrxzhy8",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-03-06",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 2",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgnto8f1ygjg",
+    "homeId": "mxmgncjsrxzhy8",
+    "awayId": "mxmgmtv05c5ikb",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-03-13",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 3",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp0qkgvp3r8",
+    "homeId": "mxmgmtv05c5ikb",
+    "awayId": "mxmgmyfjhc597l",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-02-27",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 1",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp0ux7fvlcm",
+    "homeId": "mxmgoo2ptq4bjb",
+    "awayId": "mxmgn6jhwddzjx",
+    "bestOf": 5,
+    "court": "2",
+    "date": "2027-02-27",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "location": "Riverside Community Gym",
+    "round": "Week 1",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp0zw5av0wb",
+    "homeId": "mxmgmyfjhc597l",
+    "awayId": "mxmgncjsrxzhy8",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-03-06",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 2",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp14l0j3shy",
+    "homeId": "mxmgn6jhwddzjx",
+    "awayId": "mxmgok6p0rz0va",
+    "bestOf": 5,
+    "court": "2",
+    "date": "2027-03-06",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "location": "Riverside Community Gym",
+    "round": "Week 2",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp19fbmwg2n",
+    "homeId": "mxmgncjsrxzhy8",
+    "awayId": "mxmgmtv05c5ikb",
+    "bestOf": 5,
+    "court": "1",
+    "date": "2027-03-13",
+    "divisionId": "dmxmgmhj00by9pu",
+    "location": "Riverside Community Gym",
+    "round": "Week 3",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   },
+   {
+    "id": "mxmgp1e2y5tic5",
+    "homeId": "mxmgok6p0rz0va",
+    "awayId": "mxmgoo2ptq4bjb",
+    "bestOf": 5,
+    "court": "2",
+    "date": "2027-03-13",
+    "divisionId": "dmxmgmm0tf1pbdf",
+    "location": "Riverside Community Gym",
+    "round": "Week 3",
+    "seasonId": "mxmgmc2hklsaw6",
+    "status": "scheduled",
+    "time": "18:30"
+   }
+  ],
+  "decisions": [],
+  "regs": [
+   {
+    "id": "sampleCaptain1",
+    "email": "riley@example.com",
+    "manual": true,
+    "name": "Riley Tremblay",
+    "phone": "",
+    "teamEntries": {
+     "win27": {
+      "at": "2026-12-13T21:20:00Z",
+      "captain": "Riley Tremblay",
+      "color": "#0e9aa7",
+      "divisionId": "drec",
+      "email": "riley@example.com",
+      "notes": "Sample team registration",
+      "phone": "",
+      "roster": [
+       {
+        "name": "Riley Tremblay",
+        "position": "Setter"
+       },
+       {
+        "name": "Casey Nguyen",
+        "position": "Outside hitter"
+       },
+       {
+        "name": "Morgan Diaz",
+        "position": "Middle blocker"
+       },
+       {
+        "name": "Taylor Brooks",
+        "position": "Libero"
+       },
+       {
+        "name": "Jamie Park",
+        "position": ""
+       },
+       {
+        "name": "Avery Singh",
+        "position": "Opposite"
+       }
+      ],
+      "teamName": "Sand Sharks"
+     }
+    },
+    "updatedAt": "2026-12-13T21:20:00Z"
+   }
+  ],
+  "joins": [],
+  "freeagents": [],
+  "teamcodes": [
+   {
+    "id": "mxmgmtv05c5ikb",
+    "code": "7FM6LM",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   },
+   {
+    "id": "mxmgmyfjhc597l",
+    "code": "2RTLPA",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   },
+   {
+    "id": "mxmgn6jhwddzjx",
+    "code": "4TZ57S",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   },
+   {
+    "id": "mxmgncjsrxzhy8",
+    "code": "QR7HEQ",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   },
+   {
+    "id": "mxmgok6p0rz0va",
+    "code": "VNJXZQ",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   },
+   {
+    "id": "mxmgoo2ptq4bjb",
+    "code": "MGSHSV",
+    "seasonId": "mxmgmc2hklsaw6",
+    "at": "2026-12-13T23:14:00Z"
+   }
+  ],
+  "news": [
+   {
+    "id": "sample1",
+    "at": "2026-12-13T21:45:00Z",
+    "body": "Sample news story: edit or delete it in Admin, News.\n\nRegistration for the Winter 2027 season is now open for both the Competitive and Recreational divisions. Sign up on your own or register a whole team from the Register page.\n\nThe season starts on January 7. See the Schedule page for the first three weeks of games.",
+    "date": "2026-12-13",
+    "imageId": "f5045e43a88f3265fe9016d901ee8f04",
+    "images": [
+     "f5045e43a88f3265fe9016d901ee8f04"
+    ],
+    "title": "Winter 2027 registration is open"
+   }
+  ],
+  "photos": [],
+  "albums": [],
+  "partners": [
+   {
+    "id": "mxmfy7poknynwy",
+    "assetId": "1685e57ac51c5a2237a64d661ff90b73",
+    "at": "2026-12-13T22:54:33.612Z",
+    "name": "MOVEMENT FITNESS AND PERFORMANCE - MEDIA DAY",
+    "order": 1,
+    "url": ""
+   }
+  ]
+ }
+}

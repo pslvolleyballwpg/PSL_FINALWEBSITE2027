@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past seasons | Pinoy Super Liga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><script src="js/table-labels.js"></script></head>
+<body data-page="archive">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img class="logo" src="images/logo.webp" alt="" width="60" height="44"><span class="btx"><b id="brandL1">Volleyball League</b><small id="brandL2"></small></span></a>
+  <nav class="links" aria-label="Pages" id="nav">
+  </nav>
+</div></header>
+<div id="note" class="hide" role="status"></div>
+<div class="divbar hide" id="divBar"><div class="wrap"><span class="dl" id="divLabel">Division</span><div class="seg" id="divSeg" role="group" aria-labelledby="divLabel"></div></div></div>
+<main id="public">
+<div class="page" id="p-archive">
+  <div class="ph"><div class="wrap"><div><h1>Past seasons and tournaments</h1><p>Open a folder to see champions, final standings, playoff brackets and every result, by division.</p></div></div></div>
+  <section class="pg"><div class="wrap"><div id="archBox"></div></div></section>
+</div>
+</main>
+<div id="newsModal" class="hide" role="dialog" aria-modal="true" aria-labelledby="nmTitle"><article><button class="ghost sm" id="nmClose" type="button">Close</button><div class="nmgrid" id="nmGrid"><div class="nmimgs" id="nmImgs"></div><div class="nmtext"><p class="nd" id="nmDate"></p><h2 id="nmTitle"></h2><div id="nmBody"></div></div></div></article></div>
+<div id="lightbox" class="hide" role="dialog" aria-modal="true" aria-label="Photo"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><div class="ctl"><button class="ghost" id="lbPrev" style="color:#fff">Previous</button><button id="lbClose">Close</button><button class="ghost" id="lbNext" style="color:#fff">Next</button></div></figure></div>
+<footer><div class="wrap partners hide" id="footPartners"><h4>Official partners</h4><div class="plogos" id="footLogos"></div></div><div class="wrap fgrid">
+  <div class="fbrand"><img src="images/logo.webp" alt="" class="flogo" width="120" height="85"><b id="footName">Volleyball League</b><p id="footTag"></p><div class="fsoc" id="footSocial" aria-label="Social media"></div></div>
+  <nav aria-label="Footer"><h4>Pages</h4><ul class="flist" id="footNav"></ul></nav>
+  <div><h4>Contact</h4><div class="finfo" id="footInfo"></div></div>
+</div><div class="wrap fcopy" id="footCopy"></div></footer>
+<script src="js/server.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

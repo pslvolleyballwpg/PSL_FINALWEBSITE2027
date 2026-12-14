@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register | Pinoy Super Liga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><script src="js/table-labels.js"></script></head>
+<body data-page="register">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img class="logo" src="images/logo.webp" alt="" width="60" height="44"><span class="btx"><b id="brandL1">Volleyball League</b><small id="brandL2"></small></span></a>
+  <nav class="links" aria-label="Pages" id="nav">
+  </nav>
+</div></header>
+<div id="note" class="hide" role="status"></div>
+<div class="divbar hide" id="divBar"><div class="wrap"><span class="dl" id="divLabel">Division</span><div class="seg" id="divSeg" role="group" aria-labelledby="divLabel"></div></div></div>
+<main id="public">
+<div class="page" id="p-register"><section class="regpg"><div class="wrap">
+  <div>
+    <h1>Join the league</h1>
+    <p id="regIntro">Sign up on your own and join a team, or register a whole team as its captain. A league admin confirms every registration.</p>
+    <p style="font-size:15px">Email and phone numbers are seen only by league admins. Team rosters show names and positions.</p>
+  </div>
+  <div>
+    <div class="choice" id="regMode"><p class="ch-h">How are you signing up?</p><button type="button" data-m="player"><b>I'm a player</b><span>Join a team with your team code</span></button><button type="button" data-m="team"><b>I'm registering a team</b><span>Sign up a whole team as its captain</span></button><button type="button" data-m="fa"><b>I'm a free agent</b><span>No team yet? Get listed so captains can find you</span></button></div>
+    <button type="button" class="ghost sm hide" id="regBack">&#8249; Back</button>
+    <div class="card" id="regStatus" hidden></div>
+    <form id="regForm" novalidate hidden>
+      <p class="full reqnote">All fields are required except notes for the admin.</p>
+      <label class="full">Full name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Position<select name="position" required><option value="">Choose a position</option><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label>
+      <label>Skill level<select name="skill" required><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+      <label class="full divWrap">Division<select name="divisionId" id="regDiv" required></select></label>
+      <label class="full">Team<select name="teamId" id="regTeam" required></select></label>
+      <label class="full hide" id="codeWrap">Team code<input name="code" required autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="6 letters and numbers from your captain or the league"><span class="mute" style="font-weight:500">With the right code you go straight onto the team's roster.</span></label>
+      <label class="full">Notes for the admin<textarea name="notes" rows="2" placeholder="Playing with friends, availability, anything else"></textarea></label>
+      <label class="chk full"><input type="checkbox" name="agree" required> I agree to the league rules and understand I play at my own risk.</label>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="submit" id="regBtn">Register</button><span class="rmsg" role="status" style="font-weight:600"></span></div>
+    </form>
+    <div class="card" id="tStatus" hidden></div>
+    <form id="tForm" novalidate hidden>
+      <p class="full reqnote">All fields are required except notes for the admin.</p>
+      <label class="full">Team name<input name="teamName" required></label>
+      <label class="divWrap">Division<select name="divisionId" id="tDiv" required></select></label>
+      <label>Team colour<input type="color" name="color" value="#f47a20" style="padding:4px"></label>
+      <label class="full">Captain's name<input name="captain" required autocomplete="name"></label>
+      <label>Captain's email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Captain's phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label class="full">Roster, one player per line<textarea name="roster" rows="7" required placeholder="Alex Moreau, Setter&#10;Sam Okafor, Outside hitter&#10;Jordan Lee"></textarea><span class="mute" style="font-weight:500">Add a position after a comma if you like. Include the captain if they play.</span></label>
+      <label class="full">Notes for the admin<textarea name="notes" rows="2"></textarea></label>
+      <label class="chk full"><input type="checkbox" name="agree" required> Our team agrees to the league rules and every player plays at their own risk.</label>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="submit" id="tBtn">Register team</button><span class="rmsg" role="status" style="font-weight:600"></span></div>
+    </form>
+    <div class="card" id="faStatus" hidden></div>
+    <form id="faForm" novalidate hidden>
+      <p class="full reqnote">All fields are required except notes for the admin.</p>
+      <label class="full">Full name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Position<select name="position" required><option value="">Choose a position</option><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label>
+      <label>Skill level<select name="skill" required><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+      <label class="divWrap">Division<select name="divisionId" id="faDiv" required></select></label>
+      <label>Experience<select name="years" required><option value="">Choose</option><option>Less than 1 year</option><option>1–3 years</option><option>4–6 years</option><option>7+ years</option></select></label>
+      <label class="full">About you<textarea name="about" rows="3" required maxlength="400" placeholder="Where you've played, what kind of team you want, which nights you can play"></textarea><span class="mute" style="font-weight:500">Shown on the Free agents page.</span></label>
+      <label class="chk full"><input type="checkbox" name="showEmail"> Show my email on the Free agents page so captains can contact me directly (optional)</label>
+      <label class="full">Notes for the admin<textarea name="notes" rows="2"></textarea></label>
+      <label class="chk full"><input type="checkbox" name="agree" required> I agree to the league rules and understand I play at my own risk.</label>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="submit" id="faBtn">List me as a free agent</button><span class="rmsg" role="status" style="font-weight:600"></span></div>
+    </form>
+  </div>
+</div></section></div>
+</main>
+<div id="newsModal" class="hide" role="dialog" aria-modal="true" aria-labelledby="nmTitle"><article><button class="ghost sm" id="nmClose" type="button">Close</button><div class="nmgrid" id="nmGrid"><div class="nmimgs" id="nmImgs"></div><div class="nmtext"><p class="nd" id="nmDate"></p><h2 id="nmTitle"></h2><div id="nmBody"></div></div></div></article></div>
+<div id="lightbox" class="hide" role="dialog" aria-modal="true" aria-label="Photo"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><div class="ctl"><button class="ghost" id="lbPrev" style="color:#fff">Previous</button><button id="lbClose">Close</button><button class="ghost" id="lbNext" style="color:#fff">Next</button></div></figure></div>
+<footer><div class="wrap partners hide" id="footPartners"><h4>Official partners</h4><div class="plogos" id="footLogos"></div></div><div class="wrap fgrid">
+  <div class="fbrand"><img src="images/logo.webp" alt="" class="flogo" width="120" height="85"><b id="footName">Volleyball League</b><p id="footTag"></p><div class="fsoc" id="footSocial" aria-label="Social media"></div></div>
+  <nav aria-label="Footer"><h4>Pages</h4><ul class="flist" id="footNav"></ul></nav>
+  <div><h4>Contact</h4><div class="finfo" id="footInfo"></div></div>
+</div><div class="wrap fcopy" id="footCopy"></div></footer>
+<script src="js/server.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
