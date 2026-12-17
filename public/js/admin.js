@@ -513,3 +513,109 @@ document.addEventListener('click',e=>{const b=e.target.closest('#adminView butto
 
 /* admin code is ready: draw the admin page */
 renderAll();route();
+
+
+/* ---------- ADDED: add and edit free agents and team registrations ----------
+   Adds the "Add a free agent" and "Add a team registration" forms, and an Edit button
+   on every free agent and team registration row. Nothing above is changed. */
+{
+  const SKILLS=['Beginner','Intermediate','Advanced'];
+  const optsOf=(list,sel)=>{const l=sel&&!list.includes(sel)?[sel,...list]:list;return l.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')};
+  const okEmail=v=>!v||/^\S+@\S+\.\S+$/.test(v);
+  const rosterText=r=>(r||[]).map(p=>p.name+(p.position?', '+p.position:'')).join('\n');
+  // read a regs record fresh from the server, so nothing in it is lost when we save
+  async function freshReg(id){try{const s=await db.doc('regs/'+id).get();return s.exists?s.data():null}catch{return null}}
+  S.xEdit=null; // which row has its editor open: {kind:'fa'|'tr', id}
+
+  /* ---- add a free agent ---- */
+  q('#fFAAdd')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,sid=S.aSid;if(!sid){msg(f,'Create a season first.',true);return}
+    const name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
+    if(!name){msg(f,"Add the player's name.",true);return}if(!okEmail(email)){msg(f,'That email address does not look right.',true);return}
+    if(f.showEmail.checked&&!email){msg(f,'Add an email to show it publicly, or untick that box.',true);return}
+    const id='m'+gid(),now=new Date().toISOString();
+    const pub={name,position:f.position.value,skill:f.skill.value,divisionId:multi(sid)?f.divisionId.value:'',years:f.years.value.trim(),about:f.about.value.trim().slice(0,400),showEmail:f.showEmail.checked,email:f.showEmail.checked?email:'',at:now,signedTeamId:''};
+    const ok=await w(async()=>{
+      await db.doc('regs/'+id).set({name,email,phone,manual:true,updatedAt:now,faEntries:{[sid]:{email,phone,notes:f.notes.value.trim(),at:now}}});
+      await db.doc('freeagents/'+id).set({seasons:{[sid]:pub}});
+      S.freeagents.push({id,seasons:{[sid]:pub}});S.regs.push({id,name,email,phone,manual:true,faEntries:{[sid]:{email,phone,notes:f.notes.value.trim(),at:now}}});
+    },f);
+    if(ok){msg(f,name+' added. They are on the public Free agents page now.');['name','email','phone','years','about','notes'].forEach(k=>f[k].value='');f.showEmail.checked=false;delete f.dataset.dirty;renderAll()}});
+
+  /* ---- add a team registration ---- */
+  q('#fTRAdd')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,sid=S.aSid;if(!sid){msg(f,'Create a season first.',true);return}
+    const teamName=f.teamName.value.trim().slice(0,60),captain=f.captain.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
+    if(!teamName||!captain){msg(f,'Add the team name and captain.',true);return}if(!okEmail(email)){msg(f,'That email address does not look right.',true);return}
+    const id='m'+gid(),now=new Date().toISOString(),div=multi(sid)?f.divisionId.value:'';
+    const te={teamName,divisionId:div,color:f.color.value,captain,email,phone,roster:parseRoster(f.roster.value),notes:f.notes.value.trim(),at:now};
+    const approve=f.approve.checked;
+    const ok=await w(async()=>{
+      await db.doc('regs/'+id).set({name:captain,email,phone,manual:true,updatedAt:now,teamEntries:{[sid]:te}});
+      S.regs.push({id,name:captain,email,phone,manual:true,teamEntries:{[sid]:te}});
+      if(approve){ // same steps as the "Approve and add team" button
+        const base=te.roster.map(p=>({id:'p'+gid(),num:'',name:p.name,position:p.position||''})),tid=gid();
+        await db.doc('teams/'+tid).set({seasonId:sid,name:teamName,divisionId:div,color:te.color,max:'',captain,captainRegId:id,basePlayers:base,players:base});
+        S.teams.push({id:tid,seasonId:sid,name:teamName,basePlayers:base,players:base});await setTeamCode(tid);
+        const did=id+'__'+sid+'__team',dd={regId:id,seasonId:sid,kind:'team',status:'approved',teamId:tid,at:now};
+        await db.doc('decisions/'+did).set(dd);setLocalDecision(did,dd);await syncTeam(tid,sid)}
+    },f);
+    if(ok){msg(f,approve?teamName+' added and approved. It is on the Teams page now.':teamName+' added. Approve it in the list above when ready.');['teamName','captain','email','phone','roster','notes'].forEach(k=>f[k].value='');f.approve.checked=false;delete f.dataset.dirty;renderAll()}});
+
+  /* ---- editors ---- */
+  function faEditor(id){const sid=S.aSid,x=(S.freeagents||[]).find(a=>a.id===id)?.seasons?.[sid];if(!x)return'';const p=S.regs.find(r=>r.id===id)?.faEntries?.[sid]||{},ds=divsOf(sid);
+    return `<tr class="xed" data-xfor="${esc(id)}"><td colspan="8"><h4 style="margin:4px 0 10px">Edit ${esc(x.name)}</h4><div class="grid">
+      <label>Full name<input data-x="name" value="${esc(x.name)}" maxlength="60"></label><label>Email<input data-x="email" type="email" value="${esc(p.email||x.email||'')}"></label><label>Phone<input data-x="phone" value="${esc(p.phone||'')}"></label>
+      <label>Position<select data-x="position">${optsOf(POS,x.position||'Any')}</select></label><label>Skill<select data-x="skill">${optsOf(SKILLS,x.skill||'')}</select></label><label>Years playing<input data-x="years" value="${esc(x.years||'')}" maxlength="20"></label>
+      ${ds.length?`<label>Division<select data-x="divisionId">${opt(ds,x.divisionId||'','No division')}</select></label>`:''}
+      <label style="grid-column:1/-1">About (shown publicly)<input data-x="about" value="${esc(x.about||'')}" maxlength="400"></label>
+      <label style="grid-column:1/-1">Private notes (admins only)<input data-x="notes" value="${esc(p.notes||'')}"></label>
+      <label class="chk" style="align-self:center"><input type="checkbox" data-x="showEmail" ${x.showEmail?'checked':''}> Show email on the public page</label></div>
+      <div class="row-actions" style="margin-top:12px"><button class="sm" type="button" data-xa="save">Save changes</button><button class="ghost sm" type="button" data-xa="cancel">Cancel</button><span class="mute xmsg" role="status"></span></div></td></tr>`}
+  function trEditor(id){const sid=S.aSid,e=S.regs.find(r=>r.id===id)?.teamEntries?.[sid];if(!e)return'';
+    return `<tr class="xed" data-xfor="${esc(id)}"><td colspan="7"><h4 style="margin:4px 0 10px">Edit ${esc(e.teamName)}</h4><div class="grid">
+      <label>Team name<input data-x="teamName" value="${esc(e.teamName)}" maxlength="60"></label><label>Captain<input data-x="captain" value="${esc(e.captain||'')}" maxlength="60"></label><label>Email<input data-x="email" type="email" value="${esc(e.email||'')}"></label><label>Phone<input data-x="phone" value="${esc(e.phone||'')}"></label>
+      <label>Colour<input type="color" data-x="color" value="${color(e.color)}" style="padding:4px"></label>
+      <label style="grid-column:1/-1">Roster, one player per line (Name, Position)<textarea data-x="roster" rows="5">${esc(rosterText(e.roster))}</textarea></label>
+      <label style="grid-column:1/-1">Notes<input data-x="notes" value="${esc(e.notes||'')}"></label></div>
+      <p class="mute" style="margin:8px 0 0;font-size:14px">Change the division with the Division box in the row above.${statusOf(id+'__'+sid+'__team')==='approved'?' This team is already approved: saving also updates its name, colour and captain on the Teams page. Change its players with Edit roster in Divisions and teams.':''}</p>
+      <div class="row-actions" style="margin-top:12px"><button class="sm" type="button" data-xa="save">Save changes</button><button class="ghost sm" type="button" data-xa="cancel">Cancel</button><span class="mute xmsg" role="status"></span></div></td></tr>`}
+
+  /* put an Edit button on each row, and re-open an editor after the list is redrawn */
+  function enhance(listId,kind){const box=q(listId);if(!box)return;
+    box.querySelectorAll(':scope tbody > tr[data-id]').forEach(tr=>{
+      const acts=tr.querySelector('.row-actions');if(acts&&!acts.querySelector('[data-xa=edit]'))acts.insertAdjacentHTML('afterbegin','<button class="ghost sm" type="button" data-xa="edit">Edit</button>');
+      const open=S.xEdit&&S.xEdit.kind===kind&&S.xEdit.id===tr.dataset.id,next=tr.nextElementSibling,has=next?.classList.contains('xed');
+      if(open&&!has)tr.insertAdjacentHTML('afterend',kind==='fa'?faEditor(tr.dataset.id):trEditor(tr.dataset.id));
+      if(!open&&has&&!next.dataset.edited)next.remove();
+      if(acts){const b=acts.querySelector('[data-xa=edit]'),t=open?'Close':'Edit';if(b&&b.textContent!==t)b.textContent=t}})}
+  const run=()=>{enhance('#aFAList','fa');enhance('#aTeamRegList','tr')};
+  [['#aFAList','fa'],['#aTeamRegList','tr']].forEach(([sel,kind])=>{const box=q(sel);if(!box)return;
+    new MutationObserver(()=>enhance(sel,kind)).observe(box,{childList:true,subtree:true});
+    box.addEventListener('click',async e=>{const b=e.target.closest('button[data-xa]');if(!b)return;e.stopPropagation();
+      if(b.dataset.xa==='edit'){const id=b.closest('tr').dataset.id,open=S.xEdit&&S.xEdit.kind===kind&&S.xEdit.id===id;
+        const ex=box.querySelector('tr.xed');if(ex){ex.removeAttribute('data-edited');ex.remove()}
+        S.xEdit=open?null:{kind,id};enhance(sel,kind);if(!open)box.querySelector('tr.xed input')?.focus();return}
+      const row=b.closest('tr.xed'),id=row.dataset.xfor,val=k=>{const el=row.querySelector(`[data-x=${k}]`);return el?(el.type==='checkbox'?el.checked:el.value.trim()):undefined},m=row.querySelector('.xmsg');
+      if(b.dataset.xa==='cancel'){S.xEdit=null;row.removeAttribute('data-edited');row.remove();run();renderAll();return}
+      // save
+      const sid=S.aSid,now=new Date().toISOString();m.style.color='';
+      if(!okEmail(val('email'))){m.style.color='var(--bad)';m.textContent='That email address does not look right.';return}
+      b.disabled=true;m.textContent='Saving…';let ok;
+      if(kind==='fa'){const name=val('name');if(!name){m.style.color='var(--bad)';m.textContent='A name is needed.';b.disabled=false;return}
+        if(val('showEmail')&&!val('email')){m.style.color='var(--bad)';m.textContent='Add an email to show it publicly.';b.disabled=false;return}
+        ok=await w(async()=>{
+          await setFA(id,sid,{name,position:val('position'),skill:val('skill'),years:val('years'),about:val('about').slice(0,400),showEmail:val('showEmail'),email:val('showEmail')?val('email'):'',...(val('divisionId')!==undefined?{divisionId:val('divisionId')}:{})});
+          const r=await freshReg(id)||{name,manual:true};const fe={...(r.faEntries||{})};fe[sid]={...(fe[sid]||{at:now}),email:val('email'),phone:val('phone'),notes:val('notes')};
+          r.faEntries=fe;r.updatedAt=now;await db.doc('regs/'+id).set(r);
+          const lr=S.regs.find(x=>x.id===id);if(lr)lr.faEntries=fe;else S.regs.push({id,...r})})}
+      else{const teamName=val('teamName').slice(0,60),captain=val('captain');if(!teamName||!captain){m.style.color='var(--bad)';m.textContent='Team name and captain are needed.';b.disabled=false;return}
+        const div=box.querySelector(`tr[data-id="${CSS.escape(id)}"] [data-k=div]`)?.value;
+        ok=await w(async()=>{const r=await freshReg(id);if(!r?.teamEntries?.[sid])throw new Error('missing');
+          const old=r.teamEntries[sid];r.teamEntries[sid]={...old,teamName,captain,email:val('email'),phone:val('phone'),color:val('color'),roster:parseRoster(val('roster')),notes:val('notes'),...(div!==undefined?{divisionId:div}:{})};
+          r.updatedAt=now;await db.doc('regs/'+id).set(r);const lr=S.regs.find(x=>x.id===id);if(lr)lr.teamEntries=r.teamEntries;
+          const d=decision(id+'__'+sid+'__team');if(d?.status==='approved'&&d.teamId&&team(d.teamId))await db.doc('teams/'+d.teamId).update({name:teamName,color:val('color'),captain})})}
+      b.disabled=false;
+      if(ok){S.xEdit=null;row.removeAttribute('data-edited');row.remove();note('Changes saved.');setTimeout(()=>note(''),2500);renderAll();run()}
+      else{m.style.color='var(--bad)';m.textContent='Could not save, please try again.'}});
+  });
+  run();
+}
