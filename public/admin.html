@@ -91,7 +91,24 @@
       <p class="aMsg" id="dlMsg" role="status" style="margin:0;grid-column:1/-1"></p></div>
     <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Team codes</h3><button class="ghost sm" type="button" data-a="cAll">Make codes for teams without one</button></div><p class="mute" style="margin:-4px 0 12px">Give each team's code to its captain or players. With the right code, a player goes straight onto that team's roster. Making a new code stops the old one working for new sign-ups; players already on the team stay.</p><div id="aCodeList"></div></div>
     <div class="box"><h3>Free agents</h3><p class="mute" style="margin:-4px 0 12px">Free agents show on the public Free agents page as soon as they sign up. Add one to a team and they move onto that team's roster and off the public list.</p><div id="aFAList"></div></div>
+    <form class="box" id="fFAAdd"><h3>Add a free agent</h3><p class="mute" style="margin:-4px 0 12px">For players who signed up by phone, email or in person. They show on the public Free agents page straight away.</p><div class="grid">
+      <label>Full name<input name="name" required maxlength="60"></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label>
+      <label>Position<select name="position"><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label>
+      <label>Skill<select name="skill"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
+      <label>Years playing<input name="years" maxlength="20" placeholder="e.g. 3"></label>
+      <label>Division<select name="divisionId" class="divSel"></select></label>
+      <label style="grid-column:1/-1">About (shown publicly)<input name="about" maxlength="400" placeholder="Optional"></label>
+      <label style="grid-column:1/-1">Private notes (admins only)<input name="notes" placeholder="Optional"></label>
+      <label class="chk" style="align-self:center"><input type="checkbox" name="showEmail"> Show their email on the public page</label>
+      <button type="submit">Add free agent</button></div><span class="aMsg" role="status"></span></form>
     <div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><h3 style="margin:0 auto 0 0">Team registrations</h3></div><div id="aTeamRegList"></div></div>
+    <form class="box" id="fTRAdd"><h3>Add a team registration</h3><div class="grid">
+      <label>Team name<input name="teamName" required maxlength="60"></label><label>Captain<input name="captain" required maxlength="60"></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label>
+      <label>Division<select name="divisionId" class="divSel"></select></label><label>Colour<input type="color" name="color" value="#1646b8" style="padding:4px"></label>
+      <label style="grid-column:1/-1">Roster, one player per line (Name, Position)<textarea name="roster" rows="5" placeholder="Juan Cruz, Setter&#10;Ana Reyes, Libero"></textarea></label>
+      <label style="grid-column:1/-1">Notes<input name="notes" placeholder="Optional"></label>
+      <label class="chk" style="align-self:center"><input type="checkbox" name="approve"> Approve now and add the team to the Teams page</label>
+      <button type="submit">Add team registration</button></div><span class="aMsg" role="status"></span></form>
     <form class="box" id="fReg"><h3>Add a player registration</h3><div class="grid">
       <label>Full name<input name="name" required></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label>
       <label>Position<select name="position"><option>Any</option><option>Setter</option><option>Outside hitter</option><option>Middle blocker</option><option>Opposite</option><option>Libero</option></select></label>
